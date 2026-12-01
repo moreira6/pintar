@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pintura de Natal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1><span class="estrela">★</span> Pintura de Natal <span class="estrela">★</span></h1>
+  </header>
+
+  <main class="app">
+    <!-- Esquerda: balde, pincéis e carimbos -->
+    <aside class="painel esquerda" aria-label="Ferramentas">
+      <button id="balde" class="botao balde" type="button" title="Balde de tinta: clique numa parte do desenho para pintar tudo">
+        <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+          <path d="M14 30 L32 12 L50 30 L36 44 Q32 48 28 44 Z" fill="#fff" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M16 31 L48 31 L36 43 Q32 47 28 43 Z" fill="currentColor" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M52 38 Q58 48 52 52 Q46 48 52 38Z" fill="currentColor" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+        </svg>
+        <span>Balde de tinta</span>
+      </button>
+
+      <h2>Pincéis</h2>
+      <div id="pinceis" class="grade2"></div>
+
+      <h2>Carimbos</h2>
+      <div id="carimbos" class="grade3"></div>
+    </aside>
+
+    <!-- Centro: desenhos + folha -->
+    <section class="centro">
+      <nav id="desenhos" class="faixa" aria-label="Escolha o desenho"></nav>
+      <div id="palco" class="palco">
+        <div id="folha" class="folha">
+          <canvas id="tinta"></canvas>
+          <canvas id="linhas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Direita: cores, tamanho e ações -->
+    <aside class="painel direita" aria-label="Cores e ações">
+      <h2>Cores</h2>
+      <div id="cores" class="cores"></div>
+
+      <h2>Tamanho</h2>
+      <div id="tamanhos" class="tamanhos"></div>
+
+      <h2>Ações</h2>
+      <div class="acoes">
+        <button id="desfazer" class="botao acao" type="button" title="Desfazer (Ctrl+Z)"><span class="ico">↶</span> Desfazer</button>
+        <button id="refazer" class="botao acao" type="button" title="Refazer (Ctrl+Y)"><span class="ico">↷</span> Refazer</button>
+        <button id="limpar" class="botao acao perigo" type="button" title="Apagar tudo"><span class="ico">🗑</span> Limpar tudo</button>
+        <button id="baixar" class="botao acao" type="button" title="Baixar o desenho"><span class="ico">⬇</span> Baixar imagem</button>
+      </div>
+    </aside>
+  </main>
+
+  <div id="anel" aria-hidden="true"></div>
+
+  <div id="modal" class="modal" hidden>
+    <div class="caixa" role="dialog" aria-modal="true" aria-labelledby="modal-texto">
+      <p id="modal-texto"></p>
+      <div class="caixa-botoes">
+        <button id="modal-nao" class="botao" type="button">Não</button>
+        <button id="modal-sim" class="botao confirmar" type="button">Sim</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="originais.js"></script>
+  <script src="imagens.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
